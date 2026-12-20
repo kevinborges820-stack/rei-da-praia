@@ -19,7 +19,7 @@ export default function App() {
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return PRODUCTS.filter((p) => (filter === "Todos" || p.category === filter) &&
-      (!q || [p.name, p.category, p.summary, p.description].some((t) => t.toLowerCase().includes(q))));
+      (!q || [p.name, p.category, p.summary, p.description].some((t) => t?.toLowerCase().includes(q))));
   }, [query, filter]);
 
   const onSearch = (v: string) => {
